@@ -1,5 +1,8 @@
 # C++ · Data Structures & Algorithms
 
+<p align="center"><img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++"> <img src="https://img.shields.io/badge/Data%20Structures-2A7F62?style=flat-square" alt="Data Structures"> <img src="https://img.shields.io/badge/Algorithms-6E56CF?style=flat-square" alt="Algorithms"></p>
+
+
 **Implementing the fundamentals. Applying them in small, practical programs.**
 
 My C++ practice covers arrays, STL, recursion, backtracking, linked lists, and object-oriented programming. Alongside standard problems, I build my own variations and console applications to understand how the structures behave in a complete program.
@@ -74,3 +77,55 @@ This is a learning collection, with a mixture of runnable programs and focused s
 ---
 
 **Krishna Agrawal** · [Python & AI/ML work](https://github.com/krishna-ai-cpp/python-ai-lab) · [All repositories](https://github.com/krishna-ai-cpp?tab=repositories)
+
+## Preview
+
+A taste of the collection — LRU cache implementation:
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+using namespace std;
+
+class node{
+    public:
+    int key;
+    int val;
+    node* next;
+    node* prev;
+    node(int k, int v){
+        key = k;
+        val = v;
+        prev = next = NULL;
+    }
+};
+class LRU{
+    node* head;
+    node* tail;
+    int lim;
+    unordered_map<int,node*>m;
+    void addNode(node* newnode) {
+        node* oldnext = head->next;
+        head->next = newnode;
+        newnode->prev = head;
+        newnode->next = oldnext;
+        oldnext->prev = newnode;
+    }
+    void delnode(node* oldnode){
+        node* oldprev = oldnode->prev;
+        node* oldnext = oldnode->next;
+        oldprev->next = oldnext;
+        oldnext->prev = oldprev;
+    }
+    public:
+    LRU(int capacity){
+        lim = capacity;
+        head = new node(-1,-1);
+        tail = new node(-1,-1);
+        head->next = tail;
+        tail->prev = head; 
+    }
+
+```
+
+Browse the repo root for all runnable examples (linked lists, recursion, backtracking, OOP console apps).
